@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Ulang Tahun Julio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Fredoka',sans-serif;
+background-image: url("images/pikacu.jpg");
+overflow-x:hidden;
+}
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:48px;
+color:#222;
+}
+
+.hero p{
+font-size:22px;
+margin-top:10px;
+}
+
+button{
+margin-top:35px;
+padding:15px 35px;
+border:none;
+border-radius:40px;
+background:#ff4444;
+color:white;
+font-size:20px;
+cursor:pointer;
+box-shadow:0 10px 20px rgba(0,0,0,.2);
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+#content{
+display:none;
+animation:fade 1s;
+}
+
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+.section{
+max-width:700px;
+margin:auto;
+padding:35px 20px;
+}
+
+.card{
+background:white;
+border-radius:25px;
+padding:30px;
+box-shadow:0 15px 40px rgba(0,0,0,.15);
+text-align:center;
+}
+
+.card h2{
+color:#ff4444;
+font-size:40px;
+margin-bottom:15px;
+}
+
+.card h3{
+font-size:28px;
+color:#333;
+margin-bottom:15px;
+}
+
+.info{
+font-size:22px;
+line-height:2;
+}
+
+.countdown{
+display:flex;
+justify-content:center;
+gap:15px;
+margin-top:30px;
+flex-wrap:wrap;
+}
+
+.box{
+background:#ffde00;
+width:100px;
+padding:15px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.box span{
+font-size:34px;
+font-weight:bold;
+display:block;
+}
+
+.footer{
+text-align:center;
+padding:40px;
+font-size:20px;
+color:#333;
+}
+
+.pokeball{
+font-size:65px;
+animation:jump 1.5s infinite;
+}
+
+@keyframes jump{
+50%{
+transform:translateY(-10px);
+}
+}
+
+.star{
+position:fixed;
+width:8px;
+height:8px;
+background:white;
+border-radius:50%;
+animation:fall linear infinite;
+opacity:.8;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-50px);
+}
+100%{
+transform:translateY(110vh);
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="hero" id="hero">
+
+<div class="pokeball">⚡</div>
+
+<h1>Undangan Ulang Tahun</h1>
+
+<p>Julio Nugraha Badruzzaman</p>
+
+<button onclick="bukaUndangan()">Buka Undangan</button>
+
+</div>
+
+<div id="content">
+
+<div class="section">
+
+<div class="card">
+
+<h2>🎉 Happy Birthday 🎉</h2>
+
+<h3>Julio Nugraha Badruzzaman</h3>
+
+<p style="font-size:26px;">
+Merayakan Ulang Tahun Ke-3
+</p>
+
+<br>
+
+<div class="info">
+
+📅 <b>Minggu, 26 Juli 2026</b>
+
+<br>
+
+🕙 Jam 10.00 WIB
+
+<br>
+
+📍 Dirumah Ku
+
+</div>
+
+<h3 style="margin-top:35px;">
+Countdown Acara
+</h3>
+
+<div class="countdown">
+
+<div class="box">
+<span id="hari">0</span>
+Hari
+</div>
+
+<div class="box">
+<span id="jam">0</span>
+Jam
+</div>
+
+<div class="box">
+<span id="menit">0</span>
+Menit
+</div>
+
+<div class="box">
+<span id="detik">0</span>
+Detik
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+⚡ Ayo datang dan rayakan ulang tahun Julio bersama! ⚡
+
+</div>
+
+</div>
+
+<script>
+
+function bukaUndangan(){
+
+document.getElementById("hero").style.display="none";
+
+document.getElementById("content").style.display="block";
+
+}
+
+var target=new Date("July 26, 2026 10:00:00").getTime();
+
+setInterval(function(){
+
+var now=new Date().getTime();
+
+var jarak=target-now;
+
+var hari=Math.floor(jarak/(1000*60*60*24));
+
+var jam=Math.floor((jarak%(1000*60*60*24))/(1000*60*60));
+
+var menit=Math.floor((jarak%(1000*60*60))/(1000*60));
+
+var detik=Math.floor((jarak%(1000*60))/1000);
+
+document.getElementById("hari").innerHTML=hari;
+document.getElementById("jam").innerHTML=jam;
+document.getElementById("menit").innerHTML=menit;
+document.getElementById("detik").innerHTML=detik;
+
+},1000);
+
+for(let i=0;i<70;i++){
+
+let b=document.createElement("div");
+
+b.className="star";
+
+b.style.left=Math.random()*100+"vw";
+
+b.style.animationDuration=(Math.random()*4+4)+"s";
+
+b.style.animationDelay=Math.random()*5+"s";
+
+document.body.appendChild(b);
+
+}
+
+</script>
+
+</body>
+</html>
